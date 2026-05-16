@@ -1,0 +1,84 @@
+// 🔐 LOGIN CHECK (without modifying existing code)
+setTimeout(() => {
+
+    const loginForm = document.getElementById('loginForm');
+
+    loginForm.addEventListener('submit', function(e){
+        e.preventDefault();
+
+        let username = document.getElementById('username').value.trim();
+        let password = document.getElementById('password').value.trim();
+
+        if(username === "DHIVA" && password === "123"){
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Login Success',
+                text: 'Welcome DHIVA 🔥',
+                timer: 1500,
+                showConfirmButton: false
+            });
+
+            setTimeout(() => {
+
+                // Hide login UI
+                document.querySelector('.login-container').style.display = "none";
+
+                // Inject dashboard
+                document.body.insertAdjacentHTML("beforeend", `
+                
+                <div style="position:relative; z-index:10; padding:20px;">
+                    
+                    <div style="backdrop-filter:blur(15px); background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.2); border-radius:20px; padding:20px; color:white; text-align:center; max-width:400px; margin:20px auto;">
+                        
+                        <h5>GAME PLAY</h5>
+                        <iframe width="100%" height="200"
+                        src="https://www.youtube.com/embed/4t0o0Qd8B7w"
+                        frameborder="0" allowfullscreen></iframe>
+
+                    </div>
+
+                    <div style="backdrop-filter:blur(15px); background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.2); border-radius:20px; padding:20px; color:white; text-align:center; max-width:400px; margin:20px auto;">
+                        
+                        <h5>FEATURES OF PANEL</h5>
+
+                        <button class="btn-login">BODY</button>
+                        <button class="btn-login">HEADSHOT</button>
+                        <button class="btn-login">DRAG HEADSHOT</button>
+                        <button class="btn-login">NECK HEADSHOT</button>
+                        <button class="btn-login">MAGIC BULLET</button>
+                        <button class="btn-login">PC CHAMPS</button>
+                        <button class="btn-login">LOCATION</button>
+
+                    </div>
+
+                    <div style="backdrop-filter:blur(15px); background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.2); border-radius:20px; padding:20px; color:white; text-align:center; max-width:400px; margin:20px auto;">
+                        
+                        <a href="https://t.me/dhiva4929" target="_blank" style="display:block; margin:10px; padding:10px; background:rgba(255,255,255,0.1); border-radius:10px; color:white; text-decoration:none;">
+                        💰 BUY LICENSE KEY
+                        </a>
+
+                        <a href="https://t.me/dhiva4929" target="_blank" style="display:block; margin:10px; padding:10px; background:rgba(255,255,255,0.1); border-radius:10px; color:white; text-decoration:none;">
+                        👑 OWNER DHIVA OFFICIAL
+                        </a>
+
+                        <p style="margin-top:10px;">✅ Trusted & Safe</p>
+                        <p>📞 24/7 Customer Support</p>
+
+                    </div>
+
+                </div>
+                `);
+
+            },1500);
+
+        } else {
+            Swal.fire({
+                icon: 'error',
+                title: 'Login Failed',
+                text: 'Invalid Username or Password ❌'
+            });
+        }
+    });
+
+}, 500);
